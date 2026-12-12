@@ -1,0 +1,5 @@
+# Blokada wykonywania skryptów PHP w katalogu uploadów użytkowników
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar|cgi|pl|sh)$">
+    Require all denied
+</FilesMatch>
+php_flag engine off

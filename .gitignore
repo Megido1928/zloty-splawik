@@ -1,0 +1,8 @@
+.env
+.superpowers/
+public/uploads/products/*
+!public/uploads/products/.htaccess
+!public/uploads/products/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
