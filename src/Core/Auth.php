@@ -14,6 +14,24 @@ final class Auth
     private static ?array $cachedUser = null;
     private static bool $loaded = false;
 
+    /**
+     * Zwraca docelowy algorytm hashowania haseł (Argon2id z fallbackiem na PASSWORD_DEFAULT).
+     */
+    public static function passwordAlgo(): string|int
+    {
+        return defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT;
+    }
+
+    public static function hashPassword(string $plainPassword): string
+    {
+        return password_hash($plainPassword, self::passwordAlgo());
+    }
+
+    public static function needsRehash(string $hash): bool
+    {
+        return password_needs_rehash($hash, self::passwordAlgo());
+    }
+
     public static function login(array $user): void
     {
         Session::start();

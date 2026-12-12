@@ -103,13 +103,43 @@ for ($i = 0; $i < 6; $i++) {
 $blockedPage = httpReq("{$base}/logowanie", $cookieFile);
 assertOk(str_contains($blockedPage['body'], 'Zbyt wiele nieudanych prób'), 'Rate limiter blocks login after 5 failed attempts');
 
-@unlink($cookieFile);
-
-// Sprzątanie testowego użytkownika z bazy
+// 6. Weryfikacja Argon2id dla nowo zarejestrowanego konta + transparentny rehash ze starego bcrypt
 require_once dirname(__DIR__) . '/src/Core/Autoloader.php';
 App\Core\Autoloader::register(dirname(__DIR__) . '/src');
 App\Core\Env::load(dirname(__DIR__) . '/.env');
-$stmt = App\Core\Database::pdo()->prepare('DELETE FROM users WHERE email = ?');
-$stmt->execute([$testEmail]);
+$pdo = App\Core\Database::pdo();
+
+$regUser = App\Models\User::findByEmail($testEmail);
+assertOk(
+    $regUser !== null && str_starts_with((string)$regUser['password_hash'], '$argon2id$'),
+    'Newly registered user password hash uses Argon2id ($argon2id$)'
+);
+
+// Symulacja konta sprzed migracji (stary hash bcrypt $2y$)
+$legacyEmail = 'legacy_' . bin2hex(random_bytes(4)) . '@zlotysplawik.pl';
+$legacyId = App\Models\User::create([
+    'email'         => $legacyEmail,
+    'password_hash' => password_hash('LegacyHaslo123!', PASSWORD_BCRYPT),
+    'role'          => 'customer',
+    'full_name'     => 'Klient Legacy',
+]);
+$legacyCookie = tempnam(sys_get_temp_dir(), 'legacy_ck_');
+$lp = httpReq("{$base}/logowanie", $legacyCookie);
+httpReq("{$base}/logowanie", $legacyCookie, [
+    '_csrf'    => extractCsrf($lp['body']),
+    'email'    => $legacyEmail,
+    'password' => 'LegacyHaslo123!',
+]);
+$rehashed = App\Models\User::findById($legacyId);
+assertOk(
+    $rehashed !== null && str_starts_with((string)$rehashed['password_hash'], '$argon2id$'),
+    'Legacy bcrypt hash transparently rehashed to Argon2id on login'
+);
+
+@unlink($cookieFile);
+@unlink($legacyCookie);
+
+// Sprzątanie testowych użytkowników z bazy
+$pdo->prepare('DELETE FROM users WHERE email IN (?, ?)')->execute([$testEmail, $legacyEmail]);
 
 echo "ALL AUTH TESTS PASSED\n";

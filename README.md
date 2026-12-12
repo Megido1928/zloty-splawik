@@ -43,7 +43,7 @@ Usługi po starcie:
 - **SQL Injection:** wyłącznie PDO prepared statements (`PDO::ATTR_EMULATE_PREPARES => false`) + biała lista kolumn w `ORDER BY`.
 - **XSS:** escaping wszystkich danych wyjściowych funkcją `e()` (`htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`) + nagłówki HTTP (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`).
 - **CSRF:** globalna, obowiązkowa weryfikacja tokena CSRF (`hash_equals`) w `Router::dispatch()` dla każdego żądania `POST`.
-- **Hasła i sesje:** `password_hash(..., PASSWORD_DEFAULT)`, `password_verify()`, ciasteczka sesji `HttpOnly` + `SameSite=Lax`, `use_strict_mode=1`, `session_regenerate_id(true)` przy logowaniu/rejestracji/wylogowaniu.
+- **Hasła i sesje:** Argon2id (`password_hash(..., PASSWORD_ARGON2ID)`), `password_verify()`, automatyczna migracja starszych hashy przy logowaniu (`password_needs_rehash`), ciasteczka sesji `HttpOnly` + `SameSite=Lax`, `use_strict_mode=1`, `session_regenerate_id(true)` przy logowaniu/rejestracji/wylogowaniu.
 - **Kontrola ról i IDOR:** guardy `Auth::requireLogin()` i `Auth::requireSeller()`; klient pobiera zamówienia wyłącznie przez `WHERE id = ? AND user_id = ?`.
 - **Brute-force:** `RateLimiter` blokujący logowanie po 5 nieudanych próbach na 5 minut.
 - **Bezpieczny upload zdjęć:** walidacja realnego typu MIME przez `finfo_file` (JPG/PNG/WEBP, maks. 2 MB), losowe nazwy plików, blokada wykonywania PHP w `public/uploads/products/.htaccess`.

@@ -5,8 +5,8 @@ SET NAMES utf8mb4;
 -- Sprzedawca: sprzedawca@zlotysplawik.pl / Sprzedawca123!
 -- Klient:     klient@zlotysplawik.pl     / Klient123!
 INSERT INTO users (id, email, password_hash, role, full_name, phone, address, city, postal_code) VALUES
-(1, 'sprzedawca@zlotysplawik.pl', '$2y$10$XKoEg797.PTPo21uQ1IiXexPhDS0RBctrI8kVmnuJ96jo/2oNIkLa', 'seller', 'Marek Kowalski', '+48 601 234 567', 'ul. Jeziorna 14', 'Giżycko', '11-500'),
-(2, 'klient@zlotysplawik.pl', '$2y$10$gSaXLZRT7PeApOlCREJfCe0z7s.yINKSagtwUZx8ClxyqmyuuOz5W', 'customer', 'Jan Nowak', '+48 502 987 654', 'ul. Wędkarska 8/3', 'Olsztyn', '10-120');
+(1, 'sprzedawca@zlotysplawik.pl', '$argon2id$v=19$m=65536,t=4,p=1$OC51S0ouMDZidlVGQ3NneA$3m30E8eDnSDYhjB2hyAcEkFyOFR+DB1Zc1G5Fyc4+lw', 'seller', 'Marek Kowalski', '+48 601 234 567', 'ul. Jeziorna 14', 'Giżycko', '11-500'),
+(2, 'klient@zlotysplawik.pl', '$argon2id$v=19$m=65536,t=4,p=1$SG9PczFDdlpybVk4QVU0UQ$aEBmFMJfHOkBAzLRXbI1b6H5t71HW9jRMVOcMG5AGHw', 'customer', 'Jan Nowak', '+48 502 987 654', 'ul. Wędkarska 8/3', 'Olsztyn', '10-120');
 
 -- 5 kategorii zgodnych z wymaganiami
 INSERT INTO categories (id, name, slug, description, sort_order) VALUES

@@ -91,7 +91,7 @@ final class ProfileController
             View::redirect('/profil');
         }
 
-        User::updatePassword((int)$user['id'], password_hash($newPass, PASSWORD_DEFAULT));
+        User::updatePassword((int)$user['id'], Auth::hashPassword($newPass));
         Session::regenerate();
         Session::flash('success', 'Hasło zostało zmienione.');
         View::redirect('/profil');

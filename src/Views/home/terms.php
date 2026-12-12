@@ -7,5 +7,5 @@
     <p>Przesyłki realizujemy kurierem w ciągu 1–2 dni roboczych. Klient ma prawo do odstąpienia od umowy w terminie 14 dni od otrzymania towaru.</p>
 
     <h3>3. Bezpieczeństwo danych</h3>
-    <p>Hasła użytkowników są hashowane algorytmem bcrypt (`password_hash`), formularze są chronione tokenami CSRF, a komunikacja z bazą danych odbywa się wyłącznie poprzez parametryzowane zapytania PDO.</p>
+    <p>Hasła użytkowników są hashowane algorytmem Argon2id (<code>password_hash</code> z automatyczną migracją <code>password_needs_rehash</code>), formularze są chronione tokenami CSRF, a komunikacja z bazą danych odbywa się wyłącznie poprzez parametryzowane zapytania PDO.</p>
 </div>

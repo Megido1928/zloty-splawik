@@ -48,6 +48,13 @@ final class AuthController
             View::redirect('/logowanie');
         }
 
+        // Transparentna migracja hasła przy zmianie algorytmu (np. ze starego bcrypt na Argon2id)
+        if (Auth::needsRehash((string)$user['password_hash'])) {
+            $newHash = Auth::hashPassword($password);
+            User::updatePassword((int)$user['id'], $newHash);
+            $user['password_hash'] = $newHash;
+        }
+
         RateLimiter::clear($rlKey);
         Auth::login($user);
         Session::flash('success', 'Zalogowano pomyślnie. Witaj, ' . $user['full_name'] . '!');
@@ -103,7 +110,7 @@ final class AuthController
 
         $userId = User::create([
             'email'         => $email,
-            'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+            'password_hash' => Auth::hashPassword($password),
             'role'          => 'customer',
             'full_name'     => $fullName,
             'phone'         => $phone !== '' ? $phone : null,
