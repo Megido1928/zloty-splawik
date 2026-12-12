@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <rect width="400" height="260" rx="16" fill="#e8f0eb"/>
+  <path d="M0 195 Q100 170 200 195 T400 195 L400 260 L0 260 Z" fill="#b7d3c4"/>
+  <path d="M55 210 Q165 60 335 42" stroke="#1b4332" stroke-width="7" stroke-linecap="round"/>
+  <path d="M55 210 L82 178" stroke="#d4a373" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="105" cy="175" r="14" fill="#2d6a4f" stroke="#1b4332" stroke-width="3"/>
+  <path d="M335 42 L335 155" stroke="#40916c" stroke-width="2" stroke-dasharray="4 4"/>
+  <ellipse cx="335" cy="168" rx="9" ry="16" fill="#d94e34" stroke="#1b4332" stroke-width="2"/>
+  <rect x="332" y="146" width="6" height="10" rx="3" fill="#f8f6f0"/>
+  <text x="24" y="42" fill="#1b4332" font-family="system-ui, sans-serif" font-size="20" font-weight="700">WĘDKI</text>
+</svg>

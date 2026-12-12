@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <rect width="400" height="260" rx="16" fill="#e6eee9"/>
+  <path d="M150 75 L180 65 L220 65 L250 75 L285 115 L260 135 L245 118 L245 205 L155 205 L155 118 L140 135 L115 115 Z" fill="#2d6a4f" stroke="#1b4332" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M200 68 L200 205" stroke="#d4a373" stroke-width="4"/>
+  <rect x="165" y="138" width="24" height="22" rx="4" fill="#1b4332"/>
+  <rect x="211" y="138" width="24" height="22" rx="4" fill="#1b4332"/>
+  <text x="24" y="42" fill="#1b4332" font-family="system-ui, sans-serif" font-size="20" font-weight="700">ODZIEŻ</text>
+</svg>
