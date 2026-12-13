@@ -21,12 +21,15 @@ final class Session
             ini_set('session.use_only_cookies', '1');
             ini_set('session.cookie_httponly', '1');
 
+            $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+
             session_set_cookie_params([
                 'lifetime' => 0,
                 'path'     => '/',
                 'httponly' => true,
                 'samesite' => 'Lax',
-                'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+                'secure'   => $isHttps,
             ]);
         }
 

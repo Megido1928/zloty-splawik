@@ -11,3 +11,10 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
     && a2enconf app-public
 
 WORKDIR /var/www/html
+
+COPY . /var/www/html
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh \
+    && chown -R www-data:www-data /var/www/html/public/uploads
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

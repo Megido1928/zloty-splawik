@@ -39,6 +39,12 @@ if (Env::bool('APP_DEBUG', false)) {
 
 $router = new Router();
 
+// Healthcheck dla Render / chmury
+$router->get('/health', static function (): void {
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo 'ok';
+});
+
 // --- Strona główna i strony statyczne ---
 $router->get('/', [App\Controllers\HomeController::class, 'index']);
 $router->get('/o-sklepie', [App\Controllers\HomeController::class, 'about']);

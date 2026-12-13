@@ -27,11 +27,22 @@ final class Database
 
         $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', $host, $port, $name);
 
-        self::$pdo = new PDO($dsn, (string)$user, (string)$pass, [
+        $options = [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
-        ]);
+        ];
+
+        // Obsługa połączeń TLS wymaganych przez chmurowe bazy MySQL (np. Aiven, TiDB Cloud)
+        if (Env::bool('DB_SSL', false)) {
+            $caPath = Env::get('DB_SSL_CA', '/etc/ssl/certs/ca-certificates.crt');
+            if ($caPath !== null && is_file($caPath)) {
+                $options[PDO::MYSQL_ATTR_SSL_CA] = $caPath;
+            }
+            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = Env::bool('DB_SSL_VERIFY', false);
+        }
+
+        self::$pdo = new PDO($dsn, (string)$user, (string)$pass, $options);
 
         return self::$pdo;
     }
